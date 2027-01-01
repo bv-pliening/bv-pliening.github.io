@@ -1,8 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PlaceholderImage from '../components/PlaceholderImage.astro';
+import termine from '../data/termine.json';
 
 const base = import.meta.env.BASE_URL;
+
+const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+const naechste = termine
+  .filter((t) => t.datum >= heute)
+  .sort((a, b) => a.datum.localeCompare(b.datum))
+  .slice(0, 3);
+const formatDatum = (d: string) => {
+  const [j, m, t] = d.split('-');
+  return `${Number(t)}.${Number(m)}.${j}`;
+};
 
 const news = [
   { title: 'Maibaum 2026', text: 'Fotos und Eindrücke vom Aufstellen unseres Maibaums 2026.' },
@@ -28,6 +39,18 @@ const news = [
     <strong>Plieninger Maibaum 2026!</strong>
     <p style="margin-bottom:0;">Auch heuer hat unser Verein wieder den Maibaum fürs Dorf aufgestellt — schaut in der Galerie unter <a href={`${base}bilder/`}>Bilder & Mehr</a> vorbei.</p>
   </div>
+
+  {naechste.length > 0 && (
+    <>
+      <h2>Nächste Termine</h2>
+      <ul class="plain">
+        {naechste.map((t) => (
+          <li><strong>{formatDatum(t.datum)}</strong> · {t.titel}{t.vorlaeufig ? ' (Termin noch offen)' : ''}</li>
+        ))}
+      </ul>
+      <p><a href={`${base}termine/`}>Alle Termine ansehen</a></p>
+    </>
+  )}
 
   <h2>Aktuelles</h2>
   <div class="card-grid">

@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import termine from '../data/termine.json';
+
+const base = import.meta.env.BASE_URL;
+
+// "Heute" nach deutscher Zeit, damit ein Termin am Veranstaltungstag
+// noch angezeigt wird und erst am Tag danach verschwindet.
+const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+const kommende = termine
+  .filter((t) => t.datum >= heute)
+  .sort((a, b) => a.datum.localeCompare(b.datum));
+
+const monate = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const wochentage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+const teile = (datum: string) => {
+  const [j, m, t] = datum.split('-').map(Number);
+  const d = new Date(Date.UTC(j, m - 1, t));
+  return { tag: t, monat: monate[m - 1], jahr: j, wochentag: wochentage[d.getUTCDay()] };
+};
+---
+
+<Layout title="Termine" description="Kommende Veranstaltungen des Burschenverein Pliening e.V.">
+  <h1 class="page-title">Termine</h1>
+  <p class="lead">Unsere nächsten Veranstaltungen.</p>
+
+  {kommende.length === 0 ? (
+    <div class="card">
+      <p style="margin:0;">Zurzeit sind keine Termine eingetragen. Schaut bald wieder vorbei oder folgt uns auf
+        <a href="https://www.instagram.com/burschenverein_pliening" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  ) : (
+    <ul class="termine">
+      {kommende.map((t) => {
+        const d = teile(t.datum);
+        return (
+          <li class="termin">
+            <div class="termin-datum" aria-hidden="true">
+              <span class="tag">{d.tag}</span>
+              <span class="monat">{d.monat}</span>
+              <span class="jahr">{d.jahr}</span>
+            </div>
+            <div class="termin-inhalt">
+              <h2>
+                {t.titel}
+                {t.vorlaeufig && <span class="badge badge-hell">Termin noch offen</span>}
+              </h2>
+              <p class="termin-meta">
+                {d.wochentag}, {d.tag}. {d.monat} {d.jahr}
+                {t.uhrzeit && ` · ${t.uhrzeit} Uhr`}
+                {t.ort && ` · ${t.ort}`}
+              </p>
+              {t.text && <p>{t.text}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+
+  <p>Rückblicke auf vergangene Veranstaltungen findet ihr unter <a href={`${base}bilder/`}>Bilder & Mehr</a>.</p>
+</Layout>

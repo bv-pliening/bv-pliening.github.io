@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Täglich neu bauen, damit vergangene Termine automatisch verschwinden.
+  schedule:
+    - cron: '15 2 * * *'
 
 permissions:
   contents: read
