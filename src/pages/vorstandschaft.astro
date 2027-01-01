@@ -24,8 +24,8 @@ const historie = [
 ---
 
 <Layout title="Die Vorstandschaft">
-  <h1 class="page-title">Die Vorstandschaft</h1>
-
+  <div class="section">
+    <div class="wrap">
   <h2>Aktuelle Vorstandschaft</h2>
   <table>
     <thead>
@@ -38,18 +38,18 @@ const historie = [
     </tbody>
   </table>
 
-  <div class="card">
-    <h3 style="margin-top:0;">Kontakt 1. Vorstand</h3>
-    <p style="margin-bottom:0;">
+  <h2>Kontakt 1. Vorstand</h2>
+  <p>
       Benno Burghart<br />
       Melchior-Huber-Straße 20a<br />
       85652 Pliening<br />
       Handy: <a href="tel:+4915204828829">015204828829</a>
     </p>
-  </div>
 
   <h2>Historie der Vorstandschaften</h2>
-  <ul class="plain">
-    {historie.map((h) => <li>{h}</li>)}
+  <ul class="liste">
+    {historie.map((h) => <li><span>{h}</span></li>)}
   </ul>
+    </div>
+  </div>
 </Layout>

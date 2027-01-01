@@ -4,21 +4,17 @@ import Layout from '../../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title="Klowagen — Zu Verleihen">
-  <h1 class="page-title">Klowagen</h1>
-
-  <div class="card">
-    <h3 style="margin-top:0;">Ausstattung</h3>
-    <ul class="plain">
-      <li>4 Damen-WCs</li>
-      <li>2 Herren-WCs + 7 Pissoirs</li>
-    </ul>
+<Layout title="Klowagen — Zu Verleihen" heading="Klowagen">
+  <div class="section">
+    <div class="wrap">
+      <h2>Ausstattung</h2>
+      <ul class="liste">
+        <li><span>4 Damen-WCs</span></li>
+        <li><span>2 Herren-WCs + 7 Pissoirs</span></li>
+      </ul>
+      <p style="margin-top:2rem;">Anfragen und Buchungen bitte telefonisch:</p>
+      <a class="telefon" href="tel:+4915120798191">+49 151 20798191</a>
+      <p style="margin-top:2rem;"><a href={`${base}zu-verleihen/`}>&larr; Zurück zu Zu Verleihen</a></p>
+    </div>
   </div>
-
-  <p class="lead">
-    Anfragen und Buchungen bitte telefonisch unter
-    <a href="tel:+4915120798191">+49 151 20798191</a>.
-  </p>
-
-  <p><a href={`${base}zu-verleihen/`}>&larr; Zurück zu Zu Verleihen</a></p>
 </Layout>
