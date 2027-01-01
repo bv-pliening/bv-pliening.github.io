@@ -22,15 +22,12 @@ const teile = (datum: string) => {
 };
 ---
 
-<Layout title="Termine" description="Kommende Veranstaltungen des Burschenverein Pliening e.V.">
-  <h1 class="page-title">Termine</h1>
-  <p class="lead">Unsere nächsten Veranstaltungen.</p>
+<Layout title="Termine" intro="Unsere nächsten Veranstaltungen." description="Kommende Veranstaltungen des Burschenverein Pliening e.V.">
+<div class="section"><div class="wrap">
 
   {kommende.length === 0 ? (
-    <div class="card">
-      <p style="margin:0;">Zurzeit sind keine Termine eingetragen. Schaut bald wieder vorbei oder folgt uns auf
+    <p class="hinweis">Zurzeit sind keine Termine eingetragen. Schaut bald wieder vorbei oder folgt uns auf
         <a href="https://www.instagram.com/burschenverein_pliening" target="_blank" rel="noopener">Instagram</a>.</p>
-    </div>
   ) : (
     <ul class="termine">
       {kommende.map((t) => {
@@ -45,7 +42,7 @@ const teile = (datum: string) => {
             <div class="termin-inhalt">
               <h2>
                 {t.titel}
-                {t.vorlaeufig && <span class="badge badge-hell">Termin noch offen</span>}
+                {t.vorlaeufig && <span class="termin-vorlaeufig">Termin noch offen</span>}
               </h2>
               <p class="termin-meta">
                 {d.wochentag}, {d.tag}. {d.monat} {d.jahr}
@@ -60,5 +57,6 @@ const teile = (datum: string) => {
     </ul>
   )}
 
-  <p>Rückblicke auf vergangene Veranstaltungen findet ihr unter <a href={`${base}bilder/`}>Bilder & Mehr</a>.</p>
+  <p class="nach-liste">Rückblicke auf vergangene Veranstaltungen findet ihr unter <a href={`${base}bilder/`}>Bilder & Mehr</a>.</p>
+</div></div>
 </Layout>

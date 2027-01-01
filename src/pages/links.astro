@@ -13,13 +13,14 @@ const links = [
 ];
 ---
 
-<Layout title="Links">
-  <h1 class="page-title">Links</h1>
-  <p class="lead">Befreundete Vereine und die Gemeinde Pliening.</p>
-
-  <ul class="plain">
-    {links.map((l) => (
-      <li><a href={l.url} target="_blank" rel="noopener">{l.name}</a></li>
-    ))}
-  </ul>
+<Layout title="Links" intro="Befreundete Vereine und die Gemeinde Pliening.">
+  <div class="section">
+    <div class="wrap">
+      <ul class="liste">
+        {links.map((l) => (
+          <li><a href={l.url} target="_blank" rel="noopener">{l.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </Layout>
