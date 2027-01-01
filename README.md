@@ -48,18 +48,11 @@ veröffentlicht (`.github/workflows/deploy.yml`), sobald auf `main` gepusht wird
 Damit das funktioniert, muss im GitHub-Repo unter **Settings → Pages** als
 Quelle "GitHub Actions" ausgewählt sein.
 
-### Vorschau-Unterpfad (nur temporär, vor dem echten Launch entfernen!)
+### Vorschau
 
-Solange `bv-pliening.de` noch nicht per DNS auf GitHub Pages zeigt, läuft die
-Vorschau unter `https://<user>.github.io/bvPliening/` — also einem
-Unterpfad statt der Domain-Wurzel. Damit interne Links dort trotzdem
-funktionieren, setzt der Workflow (`.github/workflows/deploy.yml`) beim Bauen
-die Umgebungsvariable `SITE_BASE: /bvPliening/`.
-
-**Wichtig:** Sobald die echte Domain live ist, muss dieser `env`-Block beim
-"Seite bauen"-Step in `deploy.yml` wieder entfernt werden (oder auf `/`
-gesetzt), sonst zeigen alle internen Links fälschlich auf
-`bv-pliening.de/bvPliening/...` statt auf die Domain-Wurzel.
+Solange `bv-pliening.de` noch nicht per DNS auf GitHub Pages zeigt, ist die
+Seite unter <https://bv-pliening.github.io/> erreichbar. Das Repo gehört der
+GitHub-Organisation `bv-pliening`.
 
 ### Eigene Domain (bv-pliening.de)
 
@@ -86,7 +79,7 @@ herausfinden). Dort im DNS-Bereich der Domain folgende Einträge setzen:
 **Für `www.bv-pliening.de`** (optional) — ein `CNAME`-Record auf:
 
 ```
-<github-benutzername>.github.io
+bv-pliening.github.io
 ```
 
 Nach der Umstellung kann die DNS-Änderung bis zu 24–48 Stunden brauchen, bis
