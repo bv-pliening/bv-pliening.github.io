@@ -37,6 +37,8 @@ const isCurrent = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} · Burschenverein Pliening e.V.</title>
     <meta name="description" content={description} />
+    <!-- Vorschau: Suchmaschinen sollen die Seite nicht anzeigen. Zum offiziellen Start entfernen. -->
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>

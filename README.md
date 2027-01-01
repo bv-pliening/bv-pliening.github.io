@@ -54,6 +54,12 @@ Solange `bv-pliening.de` noch nicht per DNS auf GitHub Pages zeigt, ist die
 Seite unter <https://bv-pliening.github.io/> erreichbar. Das Repo gehört der
 GitHub-Organisation `bv-pliening`.
 
+### Suchmaschinen
+
+Die Seite soll derzeit nicht bei Google auftauchen. Dafür steht in
+`src/layouts/Layout.astro` ein `<meta name="robots" content="noindex, nofollow">`.
+Soll die Seite später gefunden werden, diese Zeile entfernen.
+
 ### Eigene Domain (bv-pliening.de)
 
 Die Datei `public/CNAME` enthält bereits `bv-pliening.de`, damit GitHub Pages
